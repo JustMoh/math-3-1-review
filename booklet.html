@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>مذكرة مراجعة الرياضيات — ثالث ثانوي ف1 النهائي (1448هـ)</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 13mm 12mm 15mm 12mm;
+    }
+    @page :first {
+      margin: 0;
+    }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+      color: #0f172a;
+      background: #fff;
+      font-size: 9.6pt;
+      line-height: 1.55;
+    }
+    .katex, .katex-display { direction: ltr; unicode-bidi: isolate; font-size: 0.96em; }
+    .katex-display { margin: 0.35em 0; }
+
+    /* Cover */
+    .cover {
+      width: 210mm;
+      height: 297mm;
+      background: linear-gradient(150deg, #0c2340 0%, #0f4c5c 55%, #0f766e 100%);
+      color: #fff;
+      padding: 20mm 18mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -60mm; left: -60mm;
+      width: 170mm; height: 170mm;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251,191,36,0.22), transparent 68%);
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -50mm; right: -40mm;
+      width: 160mm; height: 160mm;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(52,211,153,0.2), transparent 68%);
+    }
+    .cover > * { position: relative; z-index: 1; }
+    .cover-top {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.22);
+      padding-bottom: 10px;
+      font-size: 9.5pt;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: #f59e0b; color: #0c2340;
+      font-weight: 800; font-size: 10pt;
+      padding: 5px 16px; border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .cover-center { text-align: center; margin: auto 0; }
+    .cover-logo {
+      width: 78px; height: 78px; border-radius: 22px;
+      background: rgba(255,255,255,0.14);
+      border: 2px solid rgba(253,230,138,0.65);
+      display: grid; place-items: center;
+      font-size: 40px; font-weight: 800; color: #fde68a;
+      margin: 0 auto 18px;
+    }
+    .cover h1 { font-size: 31pt; margin: 0 0 8px; line-height: 1.22; font-weight: 800; }
+    .cover h2 { font-size: 16pt; margin: 0 0 18px; color: #fde68a; font-weight: 600; }
+    .cover-desc {
+      max-width: 155mm; margin: 0 auto 22px;
+      font-size: 11.2pt; color: rgba(255,255,255,0.92);
+      line-height: 1.75;
+    }
+    .cover-pills {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      max-width: 165mm; margin: 0 auto 22px;
+    }
+    .cover-pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 8.8pt;
+    }
+    .cover-pill strong { display: block; font-size: 13pt; color: #fde68a; }
+    .cover-quote {
+      background: rgba(0,0,0,0.22);
+      border-right: 4px solid #fbbf24;
+      border-radius: 10px;
+      padding: 12px 16px;
+      max-width: 155mm;
+      margin: 0 auto;
+      font-size: 10.6pt;
+    }
+    .cover-bottom {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px;
+      font-size: 9.5pt;
+    }
+    .cb-field span { display: block; font-size: 7.8pt; color: #fde68a; font-weight: 700; }
+    .cb-line { border-bottom: 1px dashed rgba(255,255,255,0.6); height: 20px; }
+
+    /* Content structure */
+    .pb { page-break-before: always; }
+    .avoid { break-inside: avoid; page-break-inside: avoid; }
+
+    .sec-title {
+      background: linear-gradient(135deg, #0c2340, #0f766e);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 11px;
+      margin: 0 0 12px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .sec-title h2 { margin: 0; font-size: 14pt; }
+    .sec-title span { font-size: 8.6pt; opacity: 0.92; }
+
+    .unit-hdr {
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 11px;
+      margin: 0 0 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      page-break-after: avoid;
+    }
+    .unit-hdr h2 { margin: 0; font-size: 13.5pt; }
+    .unit-hdr span { font-size: 8.4pt; opacity: 0.9; }
+
+    .box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      background: #fff;
+      break-inside: avoid;
+    }
+    .box h3 { margin: 0 0 6px; font-size: 10.6pt; color: #0f766e; }
+
+    /* Plan & Schedule */
+    .plan-tbl { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin-bottom: 12px; }
+    .plan-tbl th, .plan-tbl td { border: 1px solid #cbd5e1; padding: 6px 8px; vertical-align: top; text-align: right; }
+    .plan-tbl th { background: #0c2340; color: #fff; font-weight: 700; }
+    .chk-sq { display: inline-block; width: 11px; height: 11px; border: 1.4px solid #334155; border-radius: 2px; margin-left: 5px; vertical-align: -1px; }
+    .golden-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
+    .gs-item {
+      background: #fffbeb; border: 1px solid #f59e0b; border-radius: 9px;
+      padding: 7px 9px; font-size: 8.1pt; break-inside: avoid;
+    }
+    .gs-item strong { color: #b45309; display: block; font-size: 8.7pt; margin-bottom: 2px; }
+
+    /* Lesson Cards */
+    .ls-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #fff;
+      break-inside: avoid;
+    }
+    .ls-card.ls-allow-break { break-inside: auto; }
+    .ls-head {
+      background: #f1f5f9;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 7px 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      break-after: avoid;
+    }
+    .ls-badge { color: #fff; font-weight: 800; font-size: 8pt; padding: 2px 9px; border-radius: 999px; margin-left: 6px; }
+    .ls-title { font-weight: 800; font-size: 10.6pt; }
+    .ls-meta { font-size: 7.7pt; color: #475569; font-weight: 600; white-space: nowrap; }
+    .ls-body { padding: 8px 12px; }
+    .ls-gold { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; font-size: 7.7pt; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-right: 6px; }
+    .note-b {
+      background: #ecfdf5; border-right: 3px solid #059669;
+      padding: 5px 9px; border-radius: 5px; font-size: 8.4pt; font-weight: 600;
+      margin-bottom: 6px; break-inside: avoid;
+    }
+    .con-b {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px;
+      padding: 6px 9px; margin-bottom: 6px; font-size: 8.5pt; break-inside: avoid;
+    }
+    .con-b h4 { margin: 0 0 3px; font-size: 8.8pt; color: #0f766e; }
+    .con-b p { margin: 0; }
+    .ex-b {
+      border: 1px solid #dbeafe; border-right: 3px solid #2563eb;
+      border-radius: 7px; padding: 6px 9px; margin-bottom: 6px;
+      font-size: 8.4pt; break-inside: avoid; background: #fff;
+    }
+    .ex-b .el { color: #1d4ed8; font-weight: 800; font-size: 8.2pt; margin-bottom: 2px; }
+    .ex-b .ep { font-weight: 600; margin-bottom: 3px; }
+    .ex-b ol { margin: 0; padding-right: 16px; color: #334155; }
+    .deleted-b {
+      background: #ffe4e6; border: 1.5px dashed #e11d48; border-radius: 9px;
+      padding: 8px 12px; color: #9f1239; font-weight: 700; font-size: 9pt;
+      margin-bottom: 8px; break-inside: avoid;
+    }
+
+    .mini-tbl { width: 100%; border-collapse: collapse; font-size: 8pt; margin-top: 3px; }
+    .mini-tbl th, .mini-tbl td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: right; }
+    .mini-tbl th { background: #e2e8f0; font-weight: 700; }
+
+    /* Diagrams */
+    .svg-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 6px 0; break-inside: avoid; }
+    .svg-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin: 6px 0; break-inside: avoid; }
+    .svg-card, .svg-single { border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px; text-align: center; background: #fff; break-inside: avoid; }
+    .svg-cap { font-size: 7.4pt; color: #475569; margin-top: 2px; }
+    .svg-cap strong { color: #0f172a; }
+
+    /* Cheat Sheet */
+    .cheat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .cc { border: 1px solid #cbd5e1; border-radius: 9px; overflow: hidden; break-inside: avoid; }
+    .cc-h { color: #fff; font-weight: 800; padding: 6px 10px; font-size: 9.2pt; }
+    .cc-list { padding: 7px 10px; font-size: 8.1pt; }
+    .cc-r { display: flex; justify-content: space-between; gap: 6px; padding: 4px 0; border-bottom: 1px dashed #e2e8f0; flex-wrap: wrap; }
+    .cc-r:last-child { border: 0; }
+    .cc-r .k { font-weight: 700; }
+    .cc-r .v { color: #0f766e; font-weight: 600; }
+
+    /* Exam Section */
+    .exam-header-box {
+      border: 2px solid #0c2340; border-radius: 10px; padding: 9px 14px;
+      margin-bottom: 10px; background: #f8fafc;
+      display: flex; justify-content: space-between; align-items: center; font-size: 8.8pt;
+    }
+    .pq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pq-card {
+      border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 9px;
+      font-size: 8.3pt; break-inside: avoid; background: #fff;
+    }
+    .pq-top { display: flex; justify-content: space-between; font-size: 7.4pt; font-weight: 700; color: #0f766e; margin-bottom: 3px; }
+    .pq-q { font-weight: 700; margin-bottom: 5px; line-height: 1.5; }
+    .pq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; font-size: 8pt; }
+    .pq-opt span.ol { font-weight: 800; color: #0c2340; margin-left: 3px; }
+
+    .tf-tbl { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-top: 6px; }
+    .tf-tbl th, .tf-tbl td { border: 1px solid #cbd5e1; padding: 6px 8px; }
+    .tf-tbl th { background: #0c2340; color: #fff; }
+    .tf-tbl td.c { text-align: center; width: 15mm; font-weight: 700; }
+
+    /* Bubble Sheet */
+    .bubble-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .bubble-col { border: 1px solid #94a3b8; border-radius: 8px; padding: 6px 8px; }
+    .b-row { display: flex; align-items: center; justify-content: space-between; padding: 3.5px 0; border-bottom: 1px dotted #cbd5e1; font-size: 8.2pt; }
+    .b-row:last-child { border: 0; }
+    .b-dots { display: flex; gap: 6px; }
+    .b-dot { width: 17px; height: 17px; border-radius: 50%; border: 1.3px solid #334155; display: inline-grid; place-items: center; font-size: 7.2pt; font-weight: 700; }
+
+    /* Answer key */
+    .ak-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; font-size: 7.1pt; line-height: 1.38; }
+    .ak-item { border: 1px solid #e2e8f0; border-right: 3px solid #059669; border-radius: 5px; padding: 3px 6px; break-inside: avoid; }
+    .ak-item strong { color: #059669; }
+    .ak-item .katex { font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="assets/katex/katex.min.js"></script>
+  <script src="assets/katex/contrib/auto-render.min.js"></script>
+  <script src="data/diagrams.js"></script>
+  <script src="data/content.js"></script>
+  <script src="data/quiz.js"></script>
+  <script>
+    const D = window.STUDY_DATA;
+    const Q = window.QUIZ_DATA;
+    const G = window.MATH_DIAGRAMS;
+    const letters = ['أ','ب','ج','د'];
+
+    let html = `
+      <!-- COVER PAGE -->
+      <section class="cover">
+        <div class="cover-top">
+          <div><strong>المملكة العربية السعودية — وزارة التعليم</strong><br>${D.meta.school}</div>
+          <div style="text-align:left"><strong>الفصل الدراسي الأول النهائي</strong><br>العام الدراسي ${D.meta.academicYear}</div>
+        </div>
+
+        <div class="cover-center">
+          <div class="cover-logo">∑</div>
+          <span class="cover-badge">نسخة ذهبية شاملة • قابلة للطباعة</span>
+          <h1>المراجعة النهائية في الرياضيات 3-1</h1>
+          <h2>الصف الثالث الثانوي — نظام المسارات</h2>
+          <p class="cover-desc">ملخص مُركّز ومُحفّز يشمل <strong>كل الدروس والأمثلة والمفاهيم والملاحظات والصفحات الذهبية المحددة فقط</strong> (مع استبعاد درس 3-5 المحذوف)، إضافةً إلى خطة مذاكرة 5 أيام، ورقة قوانين للقص، و<strong>اختبار تجريبي من 40 سؤالاً</strong> مع نموذج تظليل ومفتاح إجابات!</p>
+          <div class="cover-pills">
+            <div class="cover-pill"><strong>21 درساً</strong>مشمول فقط</div>
+            <div class="cover-pill"><strong>6 صفحات</strong>ذهبية مركّزة</div>
+            <div class="cover-pill"><strong>5 أيام</strong>خطة مذاكرة</div>
+            <div class="cover-pill"><strong>40 سؤال</strong>اختبار تجريبي</div>
+          </div>
+          <div class="cover-quote">«توكل على الله، ابدأ باليسير، ثابر كل يوم — الدرجة الكاملة تُصنع بالمذاكرة الذكية لا بالسهر العشوائي!» 🌟</div>
+        </div>
+
+        <div class="cover-bottom">
+          <div class="cb-field"><span>اسم الطالب / البطل:</span><div class="cb-line"></div></div>
+          <div class="cb-field"><span>موعد الاختبار الرسمي:</span><div><strong>الخميس 22/7/1448هـ</strong><br>الساعة 7:00 ص (الفترة الأولى)</div></div>
+          <div class="cb-field"><span>الهدف:</span><div style="font-size:11.5pt;font-weight:800;color:#fde68a;direction:ltr;text-align:right">100 / 100 &nbsp; بإذن الله ★</div></div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: STUDY PLAN + SCHEDULE + GOLDEN PAGES -->
+      <section>
+        <div class="sec-title">
+          <h2>📅 خطة المذاكرة الذكية (5 أيام) + جدول الاختبارات</h2>
+          <span>السبت 26/12 ← الأربعاء 30/12 | الاختبار الخميس 7:00 ص</span>
+        </div>
+
+        <table class="plan-tbl">
+          <thead>
+            <tr>
+              <th style="width:20%">اليوم والتاريخ</th>
+              <th style="width:17%">المحور</th>
+              <th style="width:45%">المهام المطلوبة (ضع ✓ عند الإنجاز)</th>
+              <th style="width:18%">وقت الفيديو + نصيحة</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${D.studyPlan.map(day => `
+              <tr>
+                <td><strong>${day.dayTitle}</strong><br><span style="color:#475569;font-size:7.6pt">${day.dateLabel}</span></td>
+                <td><strong style="color:#0f766e">${day.theme}</strong></td>
+                <td>${day.tasks.map(t => `<div style="margin-bottom:2px"><span class="chk-sq"></span>${t.text}</div>`).join('')}</td>
+                <td style="font-size:7.6pt"><strong>🎥 ${day.videoTotal}</strong><br>${day.tip}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+
+        <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:10px;margin-bottom:12px">
+          <div class="box" style="margin:0">
+            <h3>🗓️ جدول الاختبارات النهائية (ثالث ثانوي 1448هـ)</h3>
+            <table class="mini-tbl">
+              <thead><tr><th>اليوم</th><th>التاريخ</th><th>ف1 (7:00 ص)</th><th>ف2</th></tr></thead>
+              <tbody>
+                ${D.schedule.map(r => `<tr style="${r.highlight ? 'background:#fef3c7;font-weight:700' : ''}"><td>${r.day}</td><td>${r.hijri}</td><td>${r.period1}</td><td>${r.period2}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="box" style="margin:0">
+            <h3>📌 تعليمات قاعة الاختبار (تذكير سريع)</h3>
+            <ul style="margin:0;padding-right:16px;font-size:8pt">
+              ${D.examRules.map(x => `<li style="margin-bottom:2px">${x}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin:8px 0 6px;font-size:10.8pt;color:#b45309">⭐ الصفحات والإرشادات الذهبية (الأهم على الإطلاق!)</h3>
+        <div class="golden-strip">
+          ${D.goldenPages.map(g => `
+            <div class="gs-item">
+              <strong>${g.page} — درس ${g.lesson} (${g.title})</strong>
+              ${g.desc}
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="box" style="background:#f0fdfa;border-color:#0f766e">
+          <h3 style="color:#0f766e">💡 كيف تستخدم هذه المذكرة بأعلى فعالية؟</h3>
+          <p style="margin:0;font-size:8.4pt">
+            1) شاهد مقطع الأستاذ <strong>علي العنبري</strong> من المنصة التفاعلية (متوسط المقطع 8 دقائق فقط). &nbsp;
+            2) اقرأ المفهوم الأساسي والملاحظة الخضراء ✅ لكل درس، ثم حلّ المثال المكتوب بيدك. &nbsp;
+            3) يوم الأربعاء، حلّ <strong>الاختبار التجريبي (40 سؤالاً)</strong> في نهاية المذكرة واضبط مؤقت 60 دقيقة وظلّل بقلم رصاص <strong>HP2</strong> في نموذج التظليل!
+          </p>
+        </div>
+      </section>
+    `;
+
+    // UNITS 1..4
+    D.units.forEach(u => {
+      html += `<section class="pb">
+        <div class="unit-hdr" style="background:linear-gradient(135deg, ${u.color}, #0f172a)">
+          <h2>الوحدة ${u.num}: ${u.title}</h2>
+          <span>${u.subtitle}</span>
+        </div>
+      `;
+      u.lessons.forEach(l => {
+        if (l.deleted) {
+          html += `<div class="deleted-b">⛔ درس ${l.id}: ${l.title} (${l.pages}) — محذوف بالكامل من الاختبار النهائي!</div>`;
+          return;
+        }
+        const allowBreak = (l.examples || []).length >= 4;
+        html += `
+          <div class="ls-card ${allowBreak ? 'ls-allow-break' : ''}">
+            <div class="ls-head">
+              <div>
+                <span class="ls-badge" style="background:${u.color}">درس ${l.id}</span>
+                <span class="ls-title">${l.title}</span>
+                ${l.goldenBadge ? `<span class="ls-gold">${l.goldenBadge}</span>` : ''}
+              </div>
+              <span class="ls-meta">${l.pages} | ${l.examplesTag}</span>
+            </div>
+            <div class="ls-body">
+              ${(l.notes || []).map(n => `<div class="note-b">✅ ملاحظة اختبار: ${n}</div>`).join('')}
+              ${(l.concepts || []).map(c => `<div class="con-b"><h4>${c.title}</h4>${c.html ? c.html : `<p>${c.text}</p>`}</div>`).join('')}
+              ${l.diagramKey && G[l.diagramKey] ? G[l.diagramKey] : ''}
+              ${(l.examples || []).map(ex => `
+                <div class="ex-b">
+                  <div class="el">✍️ ${ex.label}</div>
+                  <div class="ep">${ex.problem}</div>
+                  <ol>${ex.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+      html += `</section>`;
+    });
+
+    // CHEAT SHEET (1 cut-out page)
+    html += `
+      <section class="pb">
+        <div class="sec-title">
+          <h2>⚡ ورقة القوانين الذهبية (صفحة واحدة للمراجعة السريعة)</h2>
+          <span>اقصّها أو علّقها أمامك ليلة الاختبار ✂️</span>
+        </div>
+        <div class="cheat-grid">
+          ${D.cheatSheet.map(c => `
+            <div class="cc">
+              <div class="cc-h" style="background:${c.color}">${c.cat}</div>
+              <div class="cc-list">
+                ${c.items.map(it => `<div class="cc-r"><span class="k">${it.k}</span><span class="v">${it.v}</span></div>`).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="box" style="margin-top:12px;background:#fffbeb;border-color:#d97706">
+          <h3 style="color:#b45309">🎯 تذكير أخير بالزوايا الخاصة (مهم للدرس 3-3):</h3>
+          <table class="mini-tbl" style="text-align:center">
+            <thead><tr><th>الزاوية</th><th>$0^\\circ$</th><th>$30^\\circ$</th><th>$45^\\circ$</th><th>$60^\\circ$</th><th>$90^\\circ$</th><th>$180^\\circ$</th></tr></thead>
+            <tbody>
+              <tr><td><strong>$\\sin\\theta$</strong></td><td>$0$</td><td>$\\frac{1}{2}$</td><td>$\\frac{\\sqrt{2}}{2}$</td><td>$\\frac{\\sqrt{3}}{2}$</td><td>$1$</td><td>$0$</td></tr>
+              <tr><td><strong>$\\cos\\theta$</strong></td><td>$1$</td><td>$\\frac{\\sqrt{3}}{2}$</td><td>$\\frac{\\sqrt{2}}{2}$</td><td>$\\frac{1}{2}$</td><td>$0$</td><td>$-1$</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box" style="background:#f0fdfa;border-color:#0f766e;text-align:center;font-size:9.2pt">
+          <strong>«لا تنسَ: في المتباينات والمعادلات اللوغاريتمية ارفض أي حل يجعل داخل اللوغاريتم سالباً أو صفراً!»</strong><br>
+          <strong>«في القطع الناقص $c^2 = a^2 - b^2$ و $0 < e < 1$ | في القطع الزائد $c^2 = a^2 + b^2$ و $e > 1$!»</strong>
+        </div>
+      </section>
+    `;
+
+    // FINAL PRINTABLE MOCK EXAM: 30 MCQ + 10 T/F
+    html += `
+      <section class="pb">
+        <div class="sec-title">
+          <h2>📝 الاختبار التجريبي النهائي — رياضيات 3-1</h2>
+          <span>الزمن المقترح: 60 دقيقة | الدرجة: 40 درجة</span>
+        </div>
+        <div class="exam-header-box">
+          <div><strong>اسم الطالب:</strong> _______________________</div>
+          <div><strong>الشعبة:</strong> ________</div>
+          <div><strong>الدرجة:</strong> ______ / 40</div>
+        </div>
+        <h3 style="margin:6px 0 8px;font-size:10.5pt;color:#0c2340">القسم الأول: اختر الإجابة الصحيحة فيما يأتي (30 درجة — درجة لكل سؤال)</h3>
+        <div class="pq-grid">
+          ${Q.mcq.map(q => `
+            <div class="pq-card">
+              <div class="pq-top"><span>سؤال ${q.id}</span><span>درس ${q.lesson}</span></div>
+              <div class="pq-q">${q.q}</div>
+              <div class="pq-opts">
+                ${q.options.map((o, i) => `<div class="pq-opt"><span class="ol">${letters[i]})</span> ${o}</div>`).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="pb">
+        <h3 style="margin:0 0 8px;font-size:11pt;color:#0c2340">القسم الثاني: ضع علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة الخاطئة (10 درجات)</h3>
+        <table class="tf-tbl">
+          <thead><tr><th style="width:9mm">م</th><th>العبارة</th><th class="c">صح (✓)</th><th class="c">خطأ (✗)</th></tr></thead>
+          <tbody>
+            ${Q.tf.map(q => `
+              <tr>
+                <td style="text-align:center;font-weight:800">${q.id}</td>
+                <td>${q.q} <span style="color:#64748b;font-size:7.4pt">(درس ${q.lesson})</span></td>
+                <td class="c">◯</td>
+                <td class="c">◯</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+
+        <h3 style="margin:18px 0 6px;font-size:11pt;color:#0c2340">✏️ نموذج التظليل (تدرّب على التظليل الكامل بقلم رصاص HP2 فقط!)</h3>
+        <div class="bubble-wrap">
+          ${[0, 10, 20].map(start => `
+            <div class="bubble-col">
+              ${Q.mcq.slice(start, start + 10).map(q => `
+                <div class="b-row">
+                  <strong>س${String(q.id).padStart(2,'0')}</strong>
+                  <div class="b-dots">
+                    ${letters.map(l => `<span class="b-dot">${l}</span>`).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="box" style="margin-top:14px;background:#f8fafc">
+          <h3 style="font-size:9.6pt;margin-bottom:5px">تظليل أسئلة الصواب والخطأ (31 – 40)</h3>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-size:8pt">
+            ${Q.tf.map(q => `<div style="border:1px solid #cbd5e1;border-radius:6px;padding:4px 6px;display:flex;justify-content:space-between;align-items:center"><strong>${q.id}</strong><span style="display:flex;gap:4px"><span class="b-dot">✓</span><span class="b-dot">✗</span></span></div>`).join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- ANSWER KEY -->
+      <section class="pb">
+        <div class="sec-title">
+          <h2>🔑 مفتاح الإجابات النموذجية (مع التعليل المختصر)</h2>
+          <span>لا تطّلع عليها إلا بعد انتهاء المحاولة!</span>
+        </div>
+        <h3 style="margin:0 0 6px;font-size:9.8pt;color:#0f766e">إجابات الاختيار من متعدد (1 – 30)</h3>
+        <div class="ak-grid">
+          ${Q.mcq.map(q => `
+            <div class="ak-item">
+              <strong>س${q.id}: (${letters[q.answer]})</strong> ${q.options[q.answer]} — <span style="color:#475569">${q.exp}</span>
+            </div>
+          `).join('')}
+        </div>
+        <h3 style="margin:12px 0 6px;font-size:9.8pt;color:#b45309">إجابات الصواب والخطأ (31 – 40)</h3>
+        <div class="ak-grid">
+          ${Q.tf.map(q => `
+            <div class="ak-item" style="border-right-color:${q.answer ? '#059669' : '#e11d48'}">
+              <strong style="color:${q.answer ? '#059669' : '#e11d48'}">س${q.id}: (${q.answer ? 'صح ✓' : 'خطأ ✗'})</strong> — <span style="color:#475569">${q.exp}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="box" style="margin-top:8px;text-align:center;background:linear-gradient(135deg,#0c2340,#0f766e);color:#fff;border:0;padding:10px">
+          <div style="font-size:11.5pt;font-weight:800;color:#fde68a">ألف مبروك وصولك لآخر صفحة! 🎉</div>
+          <div style="font-size:8.6pt;margin-top:2px">فالك التوفيق والدرجة الكاملة في الرياضيات وجميع اختباراتك — توكل على الله وتقدّم بثقة 🤲</div>
+        </div>
+      </section>
+    `;
+
+    document.getElementById('root').innerHTML = html;
+    if (window.renderMathInElement) {
+      window.renderMathInElement(document.body, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false,
+        strict: false
+      });
+    }
+    window.__BOOKLET_READY__ = true;
+  </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة مراجعة الرياضيات — ثالث ثانوي ف1 النهائي (1448هـ)</title>
+  <meta name="description" content="خطة مذاكرة 5 أيام، شرح مدمج من قناة الأستاذ علي العنبري، ملخص وأمثلة الكتاب، ورقة القوانين، اختبار تجريبي 40 سؤال، ومراجعة PDF قابلة للطباعة.">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" data-jump-view="overview">
+        <div class="brand-badge">∑</div>
+        <div>
+          مراجعة الرياضيات 3-1
+          <small>ثالث ثانوي ف1 • ثانوية عامر بن فهيرة</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <button type="button" class="nav-btn active" data-view="overview">الرئيسية</button>
+        <button type="button" class="nav-btn" data-view="plan">خطة 5 أيام</button>
+        <button type="button" class="nav-btn" data-view="lessons">الدروس والشرح 🎥</button>
+        <button type="button" class="nav-btn" data-view="cheat">ورقة القوانين</button>
+        <button type="button" class="nav-btn" data-view="quiz">الاختبار التجريبي</button>
+      </nav>
+
+      <div class="top-actions">
+        <a class="btn-pdf-sm" href="downloads/math-review-3-1.pdf" download="مراجعة-الرياضيات-ثالث-ثانوي-ف1.pdf">
+          <span>📄</span><span class="txt">تحميل PDF</span>
+        </a>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="تبديل المظهر">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-eyebrow">🎯 الفصل الدراسي الأول النهائي • 1448هـ / 2026م</span>
+          <h1>منصتك المتكاملة لاختبار الرياضيات النهائي</h1>
+          <p class="lead">كل الدروس والأمثلة والملاحظات المحددة فقط (مع حذف 3-5)، مدمجة مع شرح الأستاذ <strong>علي العنبري</strong> داخل الصفحة مباشرة، خطة مذاكرة 5 أيام، اختبار تجريبي من 40 سؤالاً، ونسخة PDF فخمة للطباعة.</p>
+          <div class="hero-quote" id="heroQuote">✨ القليل الدائم خير من الكثير المنقطع — ابدأ الآن!</div>
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-gold" data-jump-view="plan">📅 خطة 5 أيام</button>
+            <button type="button" class="btn btn-light" data-jump-view="lessons">🎥 الدروس والشرح</button>
+            <button type="button" class="btn btn-ghost" data-jump-view="quiz">📝 الاختبار (40 سؤال)</button>
+            <a class="btn btn-ghost" href="downloads/math-review-3-1.pdf" download="مراجعة-الرياضيات-ثالث-ثانوي-ف1.pdf">📄 نسخة PDF</a>
+          </div>
+        </div>
+
+        <div class="countdown-box">
+          <div class="cd-title" id="cdStatus">المتبقي على اختبار الرياضيات النهائي</div>
+          <div class="cd-date">الخميس 22 / 7 / 1448هـ — الساعة 7:00 ص</div>
+          <div class="cd-grid">
+            <div class="cd-unit"><span class="cd-num" id="cdDays">--</span><span class="cd-lbl">يوم</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cdHours">--</span><span class="cd-lbl">ساعة</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cdMins">--</span><span class="cd-lbl">دقيقة</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cdSecs">--</span><span class="cd-lbl">ثانية</span></div>
+          </div>
+          <div class="cd-progress-wrap">
+            <div class="cd-progress-row">
+              <span>تقدّمك الكلّي في المذاكرة</span>
+              <span id="heroPct">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="heroProgressBar" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: OVERVIEW -->
+    <section class="view active" id="view-overview">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--primary-soft);color:var(--primary)">📚</div>
+          <div><div class="stat-val" id="statLessons">0 / 21</div><div class="stat-lbl">الدروس المشمولة (3-5 محذوف)</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#dbeafe;color:#1d4ed8">✅</div>
+          <div><div class="stat-val" id="statTasks">0 / 26</div><div class="stat-lbl">مهام خطة الـ 5 أيام</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#fee2e2;color:#dc2626">🎥</div>
+          <div><div class="stat-val">~ 2:50 س</div><div class="stat-lbl">إجمالي فيديوهات علي العنبري</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--gold-soft);color:var(--gold)">🏆</div>
+          <div><div class="stat-val" id="statQuiz">لم تبدأ</div><div class="stat-lbl">أعلى درجة بالاختبار التجريبي</div></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>⭐ الصفحات والإرشادات الذهبية (لا تفوّتها أبداً!)</h2>
+          <p>اضغط على أي بطاقة للانتقال مباشرة إلى درسها وشرحها الكامل</p>
+        </div>
+      </div>
+      <div class="golden-grid" id="goldenGrid"></div>
+
+      <div class="info-two-col">
+        <div class="card">
+          <h3 style="margin:0 0 12px">🗓️ جدول الاختبارات النهائية — ثالث ثانوي (1448هـ)</h3>
+          <table class="tbl-clean">
+            <thead><tr><th>اليوم</th><th>التاريخ</th><th>الفترة الأولى (7:00 ص)</th><th>الفترة الثانية</th></tr></thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+          <p style="margin:10px 0 0;font-size:.82rem;color:var(--text-muted)">تنبيه ذكي: يوم الخميس لديك <strong>فيزياء</strong> في الفترة الثانية أيضاً — لذلك ختم الرياضيات الأربعاء مبكراً مهم جداً!</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 12px">📌 تعليمات قاعة الاختبار (من الجدول الرسمي)</h3>
+          <ul class="rules-list" id="examRulesList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: 5-DAY PLAN -->
+    <section class="view" id="view-plan">
+      <div class="section-head">
+        <div>
+          <h2>📅 خطة المذاكرة الذكية (5 أيام: السبت → الأربعاء)</h2>
+          <p>بناءً على اختبار الخميس 22/7/1448هـ (31 ديسمبر 2026) — تقدّمك يُحفظ تلقائياً في جهازك!</p>
+        </div>
+      </div>
+      <div class="plan-grid" id="planGrid"></div>
+    </section>
+
+    <!-- VIEW: LESSONS -->
+    <section class="view" id="view-lessons">
+      <div class="section-head">
+        <div>
+          <h2>📚 جميع الدروس والأمثلة المحددة + فيديو علي العنبري المدمج</h2>
+          <p>اضغط «شاهد الشرح» ليعمل المقطع داخل الصفحة مباشرة بدون مغادرتها، أو «تكبير» لوضع المسرح!</p>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div class="unit-chips">
+          <button type="button" class="chip active" data-unit="all">الكل (4 وحدات)</button>
+          <button type="button" class="chip" data-unit="u1">الوحدة 1: تحليل الدوال</button>
+          <button type="button" class="chip" data-unit="u2">الوحدة 2: الأسية واللوغاريتمية</button>
+          <button type="button" class="chip" data-unit="u3">الوحدة 3: المتطابقات</button>
+          <button type="button" class="chip" data-unit="u4">الوحدة 4: القطوع</button>
+        </div>
+        <input type="search" class="search-input" id="lessonSearch" placeholder="ابحث عن درس أو صفحة (مثل: 50 أو 199)...">
+      </div>
+      <div id="lessonsContainer"></div>
+    </section>
+
+    <!-- VIEW: CHEAT SHEET -->
+    <section class="view" id="view-cheat">
+      <div class="section-head">
+        <div>
+          <h2>⚡ ورقة القوانين الذهبية (ملخص المراجعة السريعة)</h2>
+          <p>كل قانون ومعلومة تحتاج حفظها قبل دخول قاعة الاختبار في صفحة واحدة!</p>
+        </div>
+        <a class="btn btn-primary" href="downloads/math-review-3-1.pdf" download="مراجعة-الرياضيات-ثالث-ثانوي-ف1.pdf">📄 تحميل المراجعة الكاملة PDF</a>
+      </div>
+      <div class="cheat-grid" id="cheatGrid"></div>
+    </section>
+
+    <!-- VIEW: QUIZ -->
+    <section class="view" id="view-quiz">
+      <div class="section-head">
+        <div>
+          <h2>📝 الاختبار التجريبي الشامل (30 اختيار من متعدد + 10 صواب وخطأ)</h2>
+          <p>مطابق تماماً للدروس المحددة والأمثلة والملاحظات بدون أي سؤال من درس 3-5 المحذوف!</p>
+        </div>
+      </div>
+
+      <div class="quiz-setup">
+        <div class="quiz-modes">
+          <button type="button" class="chip active" id="modeExamBtn">⏱ وضع الاختبار (60 دقيقة)</button>
+          <button type="button" class="chip" id="modePracticeBtn">💡 وضع التدريب الفوري</button>
+          <button type="button" class="chip" id="resetQuizBtn">🔄 مسح وإعادة</button>
+        </div>
+        <div class="quiz-timer" id="quizTimer">⏱ 60:00</div>
+      </div>
+
+      <div id="quizResultSlot"></div>
+
+      <div class="quiz-layout">
+        <div id="quizQuestions"></div>
+        <aside class="q-nav-panel">
+          <div style="font-weight:800;font-size:.96rem">لوحة الأسئلة (40)</div>
+          <div id="quizNavCount" style="font-size:.82rem;color:var(--text-muted);margin-top:2px">0 / 40 تمت إجابتها</div>
+          <div class="q-nav-grid" id="quizNavGrid"></div>
+          <button type="button" class="btn btn-primary" style="width:100%" id="submitQuizBtn">تسليم الاختبار وعرض النتيجة</button>
+          <div style="margin-top:10px;font-size:.76rem;color:var(--text-muted);line-height:1.5">
+            تلميح: في الاختبار الحقيقي استخدم قلم رصاص <strong>HP2</strong> عند التظليل.
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Theater Video Modal -->
+  <div class="modal-backdrop" id="theaterModal" role="dialog" aria-modal="true" aria-label="مشغل الفيديو">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h4 id="modalTitle">شرح الدرس</h4>
+        <div style="display:flex;gap:10px;align-items:center">
+          <a id="modalFallbackLink" href="#" target="_blank" rel="noopener" style="color:#fbbf24;font-size:.82rem;text-decoration:none;font-weight:600">فتح في يوتيوب ↗</a>
+          <button type="button" class="video-close-btn" id="closeModalBtn">إغلاق (Esc) ✕</button>
+        </div>
+      </div>
+      <div class="modal-aspect" id="modalFrameWrap"></div>
+    </div>
+  </div>
+
+  <footer>
+    منصة مراجعة الرياضيات 3-1 (ثالث ثانوي — الفصل الدراسي الأول 1448هـ) • فيديوهات الشرح المدمجة من قناة الأستاذ <strong>علي العنبري رياضيات</strong> • بالتوفيق والدرجة الكاملة يا بطل 🤲
+  </footer>
+
+  <script src="assets/katex/katex.min.js"></script>
+  <script src="assets/katex/contrib/auto-render.min.js"></script>
+  <script src="data/diagrams.js"></script>
+  <script src="data/content.js"></script>
+  <script src="data/quiz.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
