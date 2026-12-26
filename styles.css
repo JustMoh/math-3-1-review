@@ -667,6 +667,54 @@ footer {
   margin-top: 24px;
 }
 
+/* Mobile Bottom Tab Bar (hidden on desktop) */
+.mobile-tabbar {
+  display: none;
+  position: fixed;
+  right: 0; left: 0; bottom: 0;
+  z-index: 90;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--border);
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+}
+[data-theme="dark"] .mobile-tabbar {
+  background: rgba(19, 28, 49, 0.94);
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+}
+.mtab {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  padding: 6px 2px 5px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: 0.16s;
+  -webkit-tap-highlight-color: transparent;
+}
+.mtab-ico { font-size: 1.22rem; line-height: 1.1; transition: transform 0.16s; }
+.mtab-lbl { font-size: 0.7rem; font-weight: 700; line-height: 1.15; }
+.mtab.active { color: var(--primary); background: var(--primary-soft); }
+.mtab.active .mtab-ico { transform: scale(1.1); }
+
+/* Smooth touch scroll & tap polish */
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { overflow-x: clip; }
+button, a, label { -webkit-tap-highlight-color: transparent; }
+.info-two-col > *, .hero-grid > *, .quiz-layout > *, .plan-grid > *, .cheat-grid > *, .golden-grid > *, .stats-grid > *, .card, .day-card, .lesson-card, .q-card { min-width: 0; }
+.table-scroll, .concept-box { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.katex-display { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+
 /* Responsive */
 @media (max-width: 960px) {
   .hero-grid, .info-two-col, .quiz-layout { grid-template-columns: 1fr; }
@@ -675,9 +723,131 @@ footer {
   .plan-grid, .cheat-grid { grid-template-columns: 1fr; }
   .q-nav-panel { position: static; }
 }
-@media (max-width: 620px) {
-  .hero { padding: 20px 18px; }
-  .stats-grid, .golden-grid, .svg-grid-3, .svg-grid-2, .opt-grid, .unit-breakdown { grid-template-columns: 1fr; }
-  .nav-links { width: 100%; justify-content: center; }
+
+@media (max-width: 768px) {
+  /* Native app top bar: slim single row */
+  .nav-links { display: none; }
+  .mobile-tabbar { display: grid; }
+  body { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+  footer { margin-bottom: 10px; padding: 18px 14px; font-size: 0.78rem; }
+
+  .topbar-inner {
+    flex-wrap: nowrap;
+    padding: 9px 14px;
+    gap: 8px;
+  }
+  .brand { font-size: 0.92rem; min-width: 0; }
+  .brand-badge { width: 34px; height: 34px; border-radius: 10px; font-size: 0.96rem; flex-shrink: 0; }
+  .brand small { font-size: 0.68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 185px; }
+  .btn-pdf-sm { padding: 8px 11px; font-size: 0.8rem; }
+  .btn-pdf-sm span.txt { display: inline; }
+  .icon-btn { width: 36px; height: 36px; }
+
+  /* Show hero only on overview tab on mobile so inner tabs jump straight to content! */
+  body[data-view="plan"] .hero,
+  body[data-view="lessons"] .hero,
+  body[data-view="cheat"] .hero,
+  body[data-view="quiz"] .hero {
+    display: none;
+  }
+
+  .container { padding: 14px 12px 24px; }
+
+  /* Hero mobile polish */
+  .hero { padding: 20px 16px; border-radius: 18px; margin-bottom: 16px; }
+  .hero-grid { gap: 16px; }
+  .hero h1 { font-size: 1.42rem; }
+  .hero p.lead { font-size: 0.86rem; line-height: 1.55; margin-bottom: 12px; }
+  .hero-quote { font-size: 0.82rem; padding: 7px 11px; margin-bottom: 12px; }
+  .hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hero-ctas .btn { width: 100%; min-height: 44px; padding: 9px 10px; font-size: 0.82rem; white-space: nowrap; }
+  .countdown-box { padding: 14px 12px; border-radius: 15px; }
+  .cd-num { font-size: 1.3rem; }
+  .cd-lbl { font-size: 0.68rem; }
+
+  /* Stats 2x2 grid */
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 18px; }
+  .stat-card { padding: 12px 11px; gap: 9px; border-radius: 14px; }
+  .stat-icon { width: 36px; height: 36px; font-size: 1.1rem; border-radius: 10px; }
+  .stat-val { font-size: 1.08rem; }
+  .stat-lbl { font-size: 0.72rem; line-height: 1.25; }
+
+  /* Section heads */
+  .section-head { margin-bottom: 12px; }
+  .section-head h2 { font-size: 1.16rem; }
+  .section-head p { font-size: 0.82rem; }
+
+  /* Golden cards 1 col compact */
+  .golden-grid { grid-template-columns: 1fr; gap: 9px; margin-bottom: 18px; }
+  .golden-card { padding: 12px 13px; }
+
+  /* Horizontal swipeable unit chips */
+  .filter-bar { padding: 10px; gap: 8px; border-radius: 13px; }
+  .unit-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    width: 100%;
+  }
+  .unit-chips::-webkit-scrollbar { display: none; }
+  .unit-chips .chip { flex-shrink: 0; font-size: 0.79rem; padding: 7px 12px; }
+  /* 16px prevents iOS Safari auto-zoom on focus! */
+  .search-input { width: 100%; min-width: 0; font-size: 16px; padding: 9px 12px; }
+
+  /* Cards & Lesson touch targets */
+  .card { padding: 14px; border-radius: 14px; }
+  .unit-banner { padding: 13px 15px; border-radius: 13px; margin: 16px 0 11px; }
+  .unit-banner h2 { font-size: 1.08rem; }
+  .lesson-head { padding: 13px 14px; gap: 10px; }
+  .lesson-head h3 { font-size: 1.02rem; }
+  .lesson-controls { width: 100%; display: grid; grid-template-columns: 1fr auto auto; gap: 7px; }
+  .btn-video { justify-content: center; min-height: 42px; font-size: 0.8rem; padding: 8px 10px; }
+  .btn-theater { min-height: 42px; padding: 8px 10px; font-size: 0.78rem; }
+  .master-toggle { min-height: 42px; padding: 6px 9px; font-size: 0.76rem; }
+  .lesson-body { padding: 13px 14px; }
+  .ex-box { padding: 10px 12px; }
+  .ex-steps { padding-right: 16px; font-size: 0.84rem; }
+
+  /* Tables fill width & scroll inside .concept-box/.card if wider */
+  .tbl-clean { display: block; width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+  .mini-tbl { width: 100%; font-size: 0.78rem; }
+  .mini-tbl th, .mini-tbl td, .tbl-clean th, .tbl-clean td { padding: 7px 8px; font-size: 0.78rem; }
+
+  /* Diagrams */
+  .svg-grid-3, .svg-grid-2 { grid-template-columns: 1fr; }
+
+  /* Study plan cards */
+  .day-card { padding: 14px; }
+  .day-head { flex-direction: column; gap: 6px; }
+  .task-item { padding: 10px; font-size: 0.84rem; min-height: 44px; align-items: center; }
+  .task-go { min-height: 32px; padding: 4px 10px; }
+
+  /* Quiz mobile UX */
+  .quiz-setup { padding: 12px 14px; gap: 10px; }
+  .quiz-modes { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .quiz-modes #resetQuizBtn { grid-column: span 2; }
+  .quiz-modes .chip { font-size: 0.79rem; padding: 9px 8px; text-align: center; }
+  .quiz-timer { width: 100%; text-align: center; font-size: 1.08rem; }
+  .q-card { padding: 14px; border-radius: 14px; }
+  .q-text { font-size: 0.94rem; }
+  .opt-grid { grid-template-columns: 1fr; gap: 8px; }
+  .opt-btn { min-height: 46px; padding: 10px 12px; font-size: 0.88rem; }
+  .q-nav-grid { grid-template-columns: repeat(8, 1fr); gap: 5px; }
+  .qn-dot { height: 34px; font-size: 0.76rem; }
+  .unit-breakdown { grid-template-columns: repeat(2, 1fr); }
+  .result-score { font-size: 2rem; }
+
+  /* Theater Modal full-bleed on phone */
+  .modal-backdrop { padding: 8px; }
+  .modal-box { border-radius: 14px; }
+  .modal-head h4 { font-size: 0.84rem; max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+@media (max-width: 400px) {
   .btn-pdf-sm span.txt { display: none; }
+  .lesson-controls { grid-template-columns: 1fr 1fr; }
+  .lesson-controls .btn-video { grid-column: span 2; }
+  .brand small { max-width: 150px; }
 }

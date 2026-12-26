@@ -2,7 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0c2340">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="رياضيات 3-1">
   <title>منصة مراجعة الرياضيات — ثالث ثانوي ف1 النهائي (1448هـ)</title>
   <meta name="description" content="خطة مذاكرة 5 أيام، شرح مدمج من قناة الأستاذ علي العنبري، ملخص وأمثلة الكتاب، ورقة القوانين، اختبار تجريبي 40 سؤال، ومراجعة PDF قابلة للطباعة.">
   <link rel="stylesheet" href="assets/fonts.css">
@@ -39,7 +43,7 @@
 
   <main class="container" id="top">
     <!-- Hero Banner -->
-    <section class="hero">
+    <section class="hero" id="heroSection">
       <div class="hero-grid">
         <div>
           <span class="hero-eyebrow">🎯 الفصل الدراسي الأول النهائي • 1448هـ / 2026م</span>
@@ -87,11 +91,11 @@
         </div>
         <div class="stat-card">
           <div class="stat-icon" style="background:#fee2e2;color:#dc2626">🎥</div>
-          <div><div class="stat-val">~ 2:50 س</div><div class="stat-lbl">إجمالي فيديوهات علي العنبري</div></div>
+          <div><div class="stat-val" dir="rtl">2 س و 50 د</div><div class="stat-lbl">إجمالي فيديوهات علي العنبري</div></div>
         </div>
         <div class="stat-card">
           <div class="stat-icon" style="background:var(--gold-soft);color:var(--gold)">🏆</div>
-          <div><div class="stat-val" id="statQuiz">لم تبدأ</div><div class="stat-lbl">أعلى درجة بالاختبار التجريبي</div></div>
+          <div><div class="stat-val" id="statQuiz" dir="rtl">لم تبدأ</div><div class="stat-lbl">أعلى درجة بالاختبار التجريبي</div></div>
         </div>
       </div>
 
@@ -106,10 +110,12 @@
       <div class="info-two-col">
         <div class="card">
           <h3 style="margin:0 0 12px">🗓️ جدول الاختبارات النهائية — ثالث ثانوي (1448هـ)</h3>
+          <div class="table-scroll">
           <table class="tbl-clean">
             <thead><tr><th>اليوم</th><th>التاريخ</th><th>الفترة الأولى (7:00 ص)</th><th>الفترة الثانية</th></tr></thead>
             <tbody id="scheduleBody"></tbody>
           </table>
+          </div>
           <p style="margin:10px 0 0;font-size:.82rem;color:var(--text-muted)">تنبيه ذكي: يوم الخميس لديك <strong>فيزياء</strong> في الفترة الثانية أيضاً — لذلك ختم الرياضيات الأربعاء مبكراً مهم جداً!</p>
         </div>
         <div class="card">
@@ -197,6 +203,30 @@
       </div>
     </section>
   </main>
+
+  <!-- Mobile Bottom App Tab Bar -->
+  <nav class="mobile-tabbar" aria-label="التنقل للجوال">
+    <button type="button" class="mtab active" data-view="overview">
+      <span class="mtab-ico">🏠</span>
+      <span class="mtab-lbl">الرئيسية</span>
+    </button>
+    <button type="button" class="mtab" data-view="plan">
+      <span class="mtab-ico">📅</span>
+      <span class="mtab-lbl">الخطة</span>
+    </button>
+    <button type="button" class="mtab" data-view="lessons">
+      <span class="mtab-ico">🎥</span>
+      <span class="mtab-lbl">الدروس</span>
+    </button>
+    <button type="button" class="mtab" data-view="cheat">
+      <span class="mtab-ico">⚡</span>
+      <span class="mtab-lbl">القوانين</span>
+    </button>
+    <button type="button" class="mtab" data-view="quiz">
+      <span class="mtab-ico">📝</span>
+      <span class="mtab-lbl">الاختبار</span>
+    </button>
+  </nav>
 
   <!-- Theater Video Modal -->
   <div class="modal-backdrop" id="theaterModal" role="dialog" aria-modal="true" aria-label="مشغل الفيديو">

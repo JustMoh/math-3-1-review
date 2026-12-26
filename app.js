@@ -68,8 +68,9 @@
   /* Navigation */
   function switchView(name) {
     state.view = name;
+    document.body.setAttribute('data-view', name);
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+    document.querySelectorAll('.nav-btn, .mtab').forEach(b => b.classList.toggle('active', b.dataset.view === name));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   window.goToLesson = function (lessonId) {
@@ -567,8 +568,12 @@
     startQuizTimer();
     updateStats();
 
-    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
-    document.querySelectorAll('[data-jump-view]').forEach(el => el.addEventListener('click', () => switchView(el.dataset.jumpView)));
+    document.body.setAttribute('data-view', 'overview');
+    document.querySelectorAll('.nav-btn, .mtab').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+    document.querySelectorAll('[data-jump-view]').forEach(el => el.addEventListener('click', (e) => {
+      if (el.tagName === 'A') e.preventDefault();
+      switchView(el.dataset.jumpView);
+    }));
 
     document.querySelectorAll('.chip').forEach(c => {
       c.addEventListener('click', () => {
